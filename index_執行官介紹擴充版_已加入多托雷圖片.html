@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#091a2c">
+<title>原神・冰之女皇圖鑑</title>
+<style>
+:root{--bg:#071522;--panel:#0d2236;--panel2:#102b42;--ice:#bfeeff;--cyan:#79cce8;--silver:#e5f2f7;--muted:#9bb4c4;--line:rgba(181,226,244,.2);--gold:#d8c79a;--shadow:0 18px 60px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c4660 0,#0a1b2b 42%,#06111d 100%);color:var(--silver);font-family:"Noto Serif TC","Microsoft JhengHei",serif;line-height:1.75;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}.snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}.flake{position:absolute;top:-20px;color:#e9faff;opacity:.65;text-shadow:0 0 8px #a9e9ff;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}.loader{position:fixed;inset:0;background:#071522;z-index:100;display:grid;place-items:center;transition:opacity .7s,visibility .7s}.loader.hide{opacity:0;visibility:hidden}.loader-inner{text-align:center;letter-spacing:.25em;color:var(--ice)}.crystal{width:48px;height:48px;margin:0 auto 22px;border:1px solid #bdeeff;transform:rotate(45deg);box-shadow:0 0 25px #77cde8,inset 0 0 18px #77cde8;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{transform:rotate(225deg) scale(.75);opacity:.5}}
+.hero{min-height:100svh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 24px;isolation:isolate;background:linear-gradient(180deg,rgba(4,16,28,.25),rgba(4,16,28,.9)),radial-gradient(ellipse at 50% 35%,rgba(145,219,244,.23),transparent 42%),linear-gradient(135deg,#183c54,#091827 65%,#0c2437);overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;inset:0;pointer-events:none}.hero:before{background:linear-gradient(120deg,transparent 30%,rgba(211,246,255,.08) 50%,transparent 70%);transform:translateX(-100%);animation:shine 8s infinite}.hero:after{background:linear-gradient(0deg,#071522 0,transparent 40%),repeating-linear-gradient(115deg,transparent 0 70px,rgba(185,231,247,.025) 71px 72px)}@keyframes shine{to{transform:translateX(100%)}}.hero-content{position:relative;z-index:2;max-width:850px}.eyebrow{font-size:.78rem;letter-spacing:.42em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(2.5rem,7vw,5.8rem);letter-spacing:.12em;margin:.25em 0;color:#effaff;text-shadow:0 0 35px rgba(135,220,255,.5);font-weight:500}.hero h2{font-size:clamp(1rem,2vw,1.35rem);letter-spacing:.35em;font-weight:400;color:#c3e4f1}.hero p{max-width:610px;margin:25px auto;color:#b5cbd7}.hero-mark{width:150px;height:150px;border:1px solid rgba(190,236,255,.45);transform:rotate(45deg);margin:35px auto;display:grid;place-items:center;box-shadow:0 0 55px rgba(105,199,235,.12),inset 0 0 35px rgba(105,199,235,.08)}.hero-mark span{transform:rotate(-45deg);font-size:4rem;color:#d8f5ff;text-shadow:0 0 25px #8cdfff}.primary{border:1px solid #b7e9fb;background:linear-gradient(135deg,rgba(184,232,248,.2),rgba(74,145,178,.13));color:#effaff;padding:12px 30px;letter-spacing:.18em;transition:.25s}.primary:hover{background:rgba(147,218,245,.3);box-shadow:0 0 25px #5baacb;transform:translateY(-2px)}
+#app{display:none}.layout{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;padding:30px 20px;background:rgba(5,18,30,.88);border-right:1px solid var(--line);backdrop-filter:blur(16px);z-index:10;display:flex;flex-direction:column}.brand{font-size:1rem;letter-spacing:.18em;color:var(--ice);padding:0 10px 24px;border-bottom:1px solid var(--line)}.brand small{display:block;font: .65rem Arial,sans-serif;letter-spacing:.25em;color:var(--muted);margin-top:6px}.nav{display:grid;gap:6px;margin-top:25px}.nav a{color:#a9c0ce;text-decoration:none;padding:10px 12px;border-left:2px solid transparent;font-size:.9rem;transition:.2s}.nav a:hover,.nav a.active{color:#effaff;background:rgba(132,202,229,.1);border-left-color:var(--cyan)}.side-bottom{margin-top:auto;color:#7893a5;font-size:.72rem}.main{min-width:0;padding:0 clamp(18px,4vw,60px) 70px}.topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}.topbar-label{font-size:.75rem;letter-spacing:.22em;color:var(--muted)}.tools{display:flex;align-items:center;gap:9px}.search{width:min(260px,36vw);background:rgba(7,24,39,.8);border:1px solid var(--line);color:white;padding:8px 12px;outline:none}.search:focus{border-color:var(--cyan)}.toolbtn{background:transparent;border:1px solid var(--line);color:var(--ice);padding:7px 11px;font-size:.8rem}.toolbtn:hover{background:rgba(126,204,232,.13)}section.content-section{padding:72px 0 22px;scroll-margin-top:20px}.section-kicker{font: .72rem Arial,sans-serif;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase}.section-title{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:500;letter-spacing:.12em;margin:7px 0 12px}.section-intro{max-width:780px;color:#a9c1cf;margin:0 0 30px}.rule{height:1px;background:linear-gradient(90deg,var(--cyan),transparent);width:100%;opacity:.45;margin:22px 0 30px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,rgba(21,53,75,.82),rgba(8,25,41,.92));border:1px solid var(--line);padding:21px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.card:before{content:"";position:absolute;top:0;left:0;width:40px;height:1px;background:var(--ice)}.card h3{font-size:1.12rem;font-weight:500;letter-spacing:.08em;margin:0 0 8px}.card p{color:#a9c1cf;font-size:.9rem;margin:0}.tag{display:inline-block;border:1px solid rgba(139,209,234,.3);color:#a9dff2;padding:2px 8px;font-size:.7rem;letter-spacing:.08em;margin:0 5px 8px 0}.profile{display:grid;grid-template-columns:minmax(220px,.85fr) 1.5fr;gap:22px}.portrait{min-height:330px;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse,rgba(139,216,244,.22),transparent 65%),linear-gradient(145deg,#183d56,#091b2c);border:1px solid var(--line);position:relative;padding:25px}.portrait .portrait-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.92}.portrait .portrait-caption{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 10px;background:rgba(4,16,28,.76);color:#d8edf6;font-size:.68rem;line-height:1.5;z-index:2}.portrait .portrait-fallback{position:relative;z-index:1;text-shadow:0 2px 10px #061522}.portrait .sigil{font-size:6rem;color:#c9efff;text-shadow:0 0 35px #73c9e9}.portrait small{display:block;color:#9cb7c7;font-size:.72rem}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fact{padding:14px 16px;background:rgba(17,45,66,.7);border:1px solid var(--line)}.fact b{display:block;color:#80cde9;font-size:.72rem;letter-spacing:.12em;font-weight:400}.fact span{font-size:.92rem}.notice{border-left:2px solid var(--gold);padding:12px 16px;background:rgba(216,199,154,.07);color:#d9d2bb;font-size:.84rem;margin-top:18px}.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.char-card{padding:0;cursor:pointer;text-align:left;color:inherit;transition:.25s}.char-card:hover{transform:translateY(-4px);border-color:rgba(168,230,250,.65)}.char-art{height:155px;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(133,208,235,.2),transparent 68%),linear-gradient(145deg,#21475d,#0a1e30);border-bottom:1px solid var(--line);font-size:3.3rem;color:#d5f4ff}
+.char-art{position:relative;overflow:hidden;padding:0}
+.char-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 28%;transition:transform .35s,opacity .25s}
+.char-card:hover .char-art img{transform:scale(1.045)}
+.char-art .art-fallback{position:relative;z-index:1;text-shadow:0 0 18px #8edbf6}
+.panel-art{position:relative;overflow:hidden}
+.panel-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.panel-art .art-fallback{position:relative;z-index:1;text-shadow:0 0 18px #8edbf6}
+.char-copy{padding:16px 18px}.char-copy small{color:var(--cyan);letter-spacing:.12em}.char-copy h3{margin:4px 0}.char-copy p{font-size:.82rem;color:#a8bfcd}.relationship{position:relative;padding:22px;background:rgba(9,29,46,.7);border:1px solid var(--line);overflow:hidden}.network{width:100%;height:auto;min-height:330px}.network line{stroke:rgba(145,211,237,.4);stroke-width:1.5}.network circle{fill:#12364e;stroke:#a8e6fa;stroke-width:1.5;cursor:pointer}.network circle:hover{fill:#2d6b89}.network text{fill:#e3f7ff;font-size:12px;text-anchor:middle;pointer-events:none}.network .center{fill:#8dd8f3;stroke:#e4faff}.network .centertext{fill:#071522;font-weight:bold}.timeline{position:relative;margin-left:10px;padding-left:28px;border-left:1px solid rgba(145,211,237,.45)}.event{position:relative;padding:0 0 24px 8px}.event:before{content:"";position:absolute;left:-34px;top:8px;width:10px;height:10px;border-radius:50%;background:#9ce2f8;box-shadow:0 0 12px #72cbe9}.event button{background:none;border:0;color:#e6f7ff;font-size:1rem;padding:0;text-align:left}.event button:hover{color:#8edbf6}.event p{margin:5px 0;color:#a8c0ce;font-size:.86rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.theory{border-top:2px solid var(--cyan)}.theory.spec{border-color:var(--gold)}.theory.analysis{border-color:#a5b9e7}.panel{position:fixed;right:0;top:0;height:100vh;width:min(430px,92vw);background:rgba(7,24,39,.97);backdrop-filter:blur(20px);border-left:1px solid var(--line);z-index:40;padding:28px;transform:translateX(105%);transition:transform .35s;overflow:auto;box-shadow:var(--shadow)}.panel.open{transform:translateX(0)}.panel-close{float:right;background:none;border:1px solid var(--line);color:var(--ice);padding:5px 10px}.panel h2{font-weight:500;letter-spacing:.1em;margin-top:50px}.panel p{color:#b0c7d4}.panel .panel-art{height:180px;display:grid;place-items:center;font-size:4rem;background:radial-gradient(ellipse,rgba(142,216,243,.25),transparent 70%),#102c42;border:1px solid var(--line)}.panel-actions{display:flex;gap:8px;margin:18px 0}.panel-actions button{flex:1}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:35;opacity:0;visibility:hidden;transition:.3s}.overlay.show{opacity:1;visibility:visible}.empty{display:none;padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line)}.footer{margin-top:75px;padding:28px 0;border-top:1px solid var(--line);color:#819aaa;font-size:.78rem}.footer strong{color:#c2dce8;font-weight:400}.mobile-menu{display:none}
+@media(max-width:950px){.layout{grid-template-columns:190px minmax(0,1fr)}.grid,.character-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile{grid-template-columns:1fr}.portrait{min-height:220px}}
+@media(max-width:700px){.layout{display:block}.sidebar{position:fixed;left:0;top:0;width:260px;transform:translateX(-105%);transition:.3s;height:100dvh}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-block}.main{padding:0 18px 50px}.topbar{height:64px}.topbar-label{display:none}.search{width:42vw}.grid,.character-grid,.split{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}section.content-section{padding-top:54px}.hero-mark{width:115px;height:115px}.hero-mark span{font-size:3rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="loader-inner"><div class="crystal"></div><div>霜雪檔案載入中</div></div></div>
+<div class="snow" id="snow"></div>
+<header class="hero" id="hero">
+ <div class="hero-content">
+  <div class="eyebrow">GENSHIN IMPACT · SNEZHNAYA ARCHIVE</div>
+  <div class="hero-mark"><span>❄</span></div>
+  <h1>冰之女皇</h1>
+  <h2>THE TSARITSA</h2>
+  <p>「至冬」與愚人眾的最高統治者。關於她的真實面貌、理想與計畫，仍有許多謎團等待揭開。</p>
+  <button class="primary" id="enterBtn">進入檔案　✦</button>
+  <p style="font-size:.72rem;letter-spacing:.15em;color:#7798aa;margin-top:28px">AN UNOFFICIAL FAN-MADE COMPENDIUM</p>
+ </div>
+</header>
+<div id="app">
+ <div class="layout">
+  <aside class="sidebar" id="sidebar">
+   <div class="brand">冰之女皇圖鑑<small>CRYO ARCHIVE · SNEZHNAYA</small></div>
+   <nav class="nav">
+    <a href="#overview" class="active">◇　女皇檔案</a>
+    <a href="#snezhnaya">◇　至冬國</a>
+    <a href="#harbingers">◇　愚人眾執行官</a>
+    <a href="#relations">◇　人物關係</a>
+    <a href="#timeline">◇　故事年表</a>
+    <a href="#mysteries">◇　謎團與考察</a>
+    <a href="#credits">◇　關於本站</a>
+   </nav>
+   <div class="side-bottom">ARCHIVE NO. 011<br>資料狀態：持續更新</div>
+  </aside>
+  <main class="main">
+   <div class="topbar">
+    <button class="toolbtn mobile-menu" id="menuBtn">☰</button>
+    <div class="topbar-label">SNEZHNAYA / CHARACTER ARCHIVE</div>
+    <div class="tools"><input class="search" id="search" placeholder="搜尋角色、稱號、關鍵字…" aria-label="搜尋"><button class="toolbtn" id="musicBtn" title="播放／暫停原創環境音">♫ 音樂：關</button></div>
+   </div>
+   <section class="content-section" id="overview">
+    <div class="section-kicker">01 / CHARACTER FILE</div><h2 class="section-title">冰之女皇・檔案</h2>
+    <p class="section-intro">她是「至冬」的統治者，也是愚人眾所效忠的對象。現階段遊戲劇情尚未完整揭露她的姓名、外貌與全部動機，因此本頁會將已知設定與推測分開呈現。</p>
+    <div class="profile">
+     <div class="portrait">
+      <img class="portrait-image" src="https://storage.moegirl.org.cn/moegirl/commons/2/24/%E5%AE%89%E5%A8%9C%E4%B8%9D%E5%A1%94%E5%A4%8F.png!/fw/1200/watermark/url/L21vZWdpcmwvd2F0ZXJtYXJrLnBuZw==/align/southeast/margin/10x10/opacity/50?v=20261106043934" alt="冰之女皇形象參考圖" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="portrait-fallback" style="display:none"><div class="sigil">❄</div><div>圖片載入失敗</div><small>請確認圖片網址仍可公開存取。</small></div>
+      <div class="portrait-caption">圖片來源：萌娘百科圖片伺服器｜社群百科素材，非 HoYoverse 官方立繪聲明</div>
+     </div>
+     <div><div class="facts">
+      <div class="fact"><b>稱號</b><span>冰之女皇（Cryo Archon）</span></div>
+      <div class="fact"><b>所屬國度</b><span>至冬（Snezhnaya）</span></div>
+      <div class="fact"><b>神之心</b><span>冰</span></div>
+      <div class="fact"><b>所屬組織</b><span>愚人眾</span></div>
+      <div class="fact"><b>地位</b><span>七神之一</span></div>
+      <div class="fact"><b>目前狀態</b><span>主線劇情尚待揭露</span></div>
+     </div>
+     <div class="notice"><strong>資料提醒：</strong>以上為遊戲已公開設定的整理。女皇的本名、完整人物形象、過往經歷與最終計畫，若尚無官方明確說明，本站不會將玩家推測寫成既定事實。</div></div>
+    </div>
+    <div class="rule"></div>
+    <div class="grid">
+     <article class="card"><span class="tag">已知設定</span><h3>統治者</h3><p>冰之女皇是至冬的神明與統治者，愚人眾執行官代表她在各地執行任務。</p></article>
+     <article class="card"><span class="tag">已知設定</span><h3>神之心計畫</h3><p>愚人眾持續收集其他神明的神之心，這項行動與女皇的宏大計畫密切相關。</p></article>
+     <article class="card"><span class="tag">劇情線索</span><h3>理念與目的</h3><p>目前可從角色語音、主線對話與執行官行動拼湊線索，但仍不能據此斷言她的全部動機。</p></article>
+    </div>
+   </section>
+   <section class="content-section" id="snezhnaya">
+    <div class="section-kicker">02 / NATION</div><h2 class="section-title">至冬・冰雪之國</h2>
+    <p class="section-intro">至冬是七國之一，以冰雪環境與愚人眾的勢力聞名。它的政治、軍事與外交活動，對提瓦特各國局勢都有重要影響。</p>
+    <div class="grid">
+     <article class="card"><h3>國度與神明</h3><p>至冬由冰之女皇統治。其國家形象與冰雪、嚴寒及強大的組織力量緊密相連。</p></article>
+     <article class="card"><h3>愚人眾</h3><p>愚人眾是至冬的重要勢力，在各國設有行動網絡，執行外交、情報與其他任務。</p></article>
+     <article class="card"><h3>外交影響</h3><p>愚人眾的行動經常介入其他國家的事件，也使至冬與各國之間的關係相當複雜。</p></article>
+    </div>
+   </section>
+   <section class="content-section" id="harbingers">
+    <div class="section-kicker">03 / ELEVEN HARBINGERS</div><h2 class="section-title">愚人眾・執行官</h2>
+    <p class="section-intro">執行官是愚人眾的核心成員，各自擁有代號、席位與不同任務。皮耶羅為統括官及最初的執行官之一，並非第一席；第一席為隊長，第二席為博士。點選角色卡片可查看背景、個性、職責、關係與劇情狀態。</p>
+    <div class="grid character-grid" id="characterGrid">
+     <button class="card char-card" data-char="pierro"><div class="char-art">♜</div><div class="char-copy"><small>愚人眾統括官</small><h3>丑角・皮耶羅</h3><p>愚人眾的創立者之一，亦是執行官之首。</p></div></button>
+     <button class="card char-card" data-char="capitano"><div class="char-art">⚔</div><div class="char-copy"><small>第一席</small><h3>隊長・卡皮塔諾</h3><p>以強大實力與騎士般的作風聞名。</p></div></button>
+     <button class="card char-card" data-char="dottore"><div class="char-art">⚗</div><div class="char-copy"><small>第二席</small><h3>博士・多托雷</h3><p>醉心研究與實驗的學者，曾以切片方式製作不同時期的自己。</p></div></button>
+     <button class="card char-card" data-char="columbina"><div class="char-art">✧</div><div class="char-copy"><small>第三席</small><h3>少女・哥倫比婭</h3><p>神祕而難以捉摸，相關能力仍有待劇情補充。</p></div></button>
+     <button class="card char-card" data-char="arlecchino"><div class="char-art">♠</div><div class="char-copy"><small>第四席</small><h3>僕人・阿蕾奇諾</h3><p>壁爐之家管理者，行事冷靜且重視自身目標。</p></div></button>
+     <button class="card char-card" data-char="pulcinella"><div class="char-art">♟</div><div class="char-copy"><small>第五席</small><h3>公雞・普契涅拉</h3><p>至冬的重要政治人物，曾參與地方治理。</p></div></button>
+     <button class="card char-card" data-char="scaramouche"><div class="char-art">☂</div><div class="char-copy"><small>原第六席</small><h3>散兵・斯卡拉姆齊</h3><p>曾任第六席，後續命運與身份在主線中出現重大變化。</p></div></button>
+     <button class="card char-card" data-char="sandrone"><div class="char-art">⚙</div><div class="char-copy"><small>第七席</small><h3>木偶・桑多涅</h3><p>與機械研究有關，公開資訊仍相對有限。</p></div></button>
+     <button class="card char-card" data-char="signora"><div class="char-art">❖</div><div class="char-copy"><small>原第八席</small><h3>女士・羅莎琳</h3><p>曾以外交使節身分行動，已在主線中退場。</p></div></button>
+     <button class="card char-card" data-char="pantalone"><div class="char-art">◇</div><div class="char-copy"><small>第九席</small><h3>富人・潘塔羅涅</h3><p>與至冬的經濟、金融活動有關。</p></div></button>
+     <button class="card char-card" data-char="tenth"><div class="char-art">✦</div><div class="char-copy"><small>第十席</small><h3>第十席</h3><p>身分與詳細資料尚未完整公開，避免以推測補齊。</p></div></button>
+     <button class="card char-card" data-char="tartaglia"><div class="char-art">〰</div><div class="char-copy"><small>第十一席</small><h3>公子・達達利亞</h3><p>熱衷戰鬥的執行官，亦是旅行者熟悉的重要角色。</p></div></button>
+    </div>
+    <div class="empty" id="noResults">沒有找到符合的檔案。試試角色名稱或其他關鍵字。</div>
+   </section>
+   <section class="content-section" id="relations">
+    <div class="section-kicker">04 / CONNECTIONS</div><h2 class="section-title">人物關係網</h2>
+    <p class="section-intro">以下以組織與效忠關係為主。圖中連線是概念示意，並非完整的權力層級或所有角色之間的私人關係。</p>
+    <div class="relationship">
+     <svg class="network" viewBox="0 0 720 390" role="img" aria-label="冰之女皇與愚人眾執行官關係圖">
+      <line x1="360" y1="65" x2="150" y2="170"/><line x1="360" y1="65" x2="285" y2="170"/><line x1="360" y1="65" x2="435" y2="170"/><line x1="360" y1="65" x2="570" y2="170"/>
+      <line x1="150" y1="170" x2="150" y2="300"/><line x1="285" y1="170" x2="285" y2="300"/><line x1="435" y1="170" x2="435" y2="300"/><line x1="570" y1="170" x2="570" y2="300"/>
+      <circle class="center" cx="360" cy="55" r="37" data-node="tsaritsa"/><text class="centertext" x="360" y="59">女皇</text>
+      <circle cx="150" cy="170" r="31" data-node="pierro"/><text x="150" y="174">丑角</text>
+      <circle cx="285" cy="170" r="31" data-node="capitano"/><text x="285" y="174">隊長</text>
+      <circle cx="435" cy="170" r="31" data-node="arlecchino"/><text x="435" y="174">僕人</text>
+      <circle cx="570" cy="170" r="31" data-node="tartaglia"/><text x="570" y="174">公子</text>
+      <circle cx="150" cy="300" r="27" data-node="signora"/><text x="150" y="304">女士</text>
+      <circle cx="285" cy="300" r="27" data-node="scaramouche"/><text x="285" y="304">散兵</text>
+      <circle cx="435" cy="300" r="27" data-node="columbina"/><text x="435" y="304">少女</text>
+      <circle cx="570" cy="300" r="27" data-node="pantalone"/><text x="570" y="304">富人</text>
+     </svg>
+     <p style="text-align:center;color:#8daaba;font-size:.75rem">點選節點查看人物檔案　｜　連線代表組織關聯的簡化示意</p>
+    </div>
+   </section>
+   <section class="content-section" id="timeline">
+    <div class="section-kicker">05 / STORY TIMELINE</div><h2 class="section-title">主線故事年表</h2>
+    <p class="section-intro">以旅行者在提瓦特的旅程為主軸，整理與至冬、愚人眾及神之心相關的重要線索。點選事件可展開補充。</p>
+    <div class="timeline">
+     <div class="event"><button data-event="mondstadt">蒙德篇・愚人眾現身　＋</button><p>愚人眾開始在旅行者的旅程中展現影響力。</p><div class="event-detail" hidden>蒙德事件讓旅行者初步接觸愚人眾的行動方式，也埋下神之心與七神之間的故事線索。</div></div>
+     <div class="event"><button data-event="liyue">璃月篇・神之心交易　＋</button><p>岩神之心的去向成為理解愚人眾計畫的重要線索。</p><div class="event-detail" hidden>璃月篇揭露了愚人眾與冰之女皇之間的神之心安排，顯示其行動並非單純的外交任務。</div></div>
+     <div class="event"><button data-event="inazuma">稻妻篇・女士的結局　＋</button><p>執行官女士在稻妻事件後迎來結局。</p><div class="event-detail" hidden>女士在稻妻主線中遭遇重大轉折，讓執行官並非不可動搖的印象更加鮮明。</div></div>
+     <div class="event"><button data-event="sumeru">須彌篇・博士與散兵　＋</button><p>愚人眾的研究與散兵的命運成為焦點。</p><div class="event-detail" hidden>須彌篇進一步揭露博士的研究、散兵的過往，以及神之心計畫與更大局勢的關聯。</div></div>
+     <div class="event"><button data-event="fontaine">楓丹篇・執行官的行動　＋</button><p>愚人眾成員在楓丹事件中持續展開各自任務。</p><div class="event-detail" hidden>楓丹篇補充了執行官之間的立場差異，也讓至冬勢力在提瓦特的布局更加清晰。</div></div>
+    </div>
+   </section>
+   <section class="content-section" id="mysteries">
+    <div class="section-kicker">06 / LORE & THEORIES</div><h2 class="section-title">謎團・考察與推測</h2>
+    <p class="section-intro">提瓦特的故事仍在持續更新。閱讀時請留意標籤：官方資訊、劇情考察與玩家推測並不相同。</p>
+    <div class="split">
+     <article class="card theory"><span class="tag">官方已知</span><h3>收集神之心</h3><p>愚人眾確實在各國取得神之心，且這些行動與女皇的計畫有關。計畫的完整目的仍未完全揭露。</p></article>
+     <article class="card theory analysis"><span class="tag">劇情考察</span><h3>女皇與其他七神</h3><p>不同神明對女皇及其行動有各自看法。可從對話與角色語音分析立場差異，但不宜把單一角色的評價當成客觀結論。</p></article>
+     <article class="card theory spec"><span class="tag">玩家推測</span><h3>「反抗天理」的真正意義</h3><p>玩家常將愚人眾的行動與天理、世界秩序連結。這是值得追蹤的解讀方向，但具體計畫與結果仍須等待官方劇情。</p></article>
+     <article class="card theory spec"><span class="tag">玩家推測</span><h3>女皇的過去與性格轉變</h3><p>關於她過去的經歷、理念轉變與情感動機，仍存在多種猜測。未有明確文本前，應保留不同可能性。</p></article>
+    </div>
+   </section>
+   <section class="content-section" id="credits">
+    <div class="section-kicker">07 / ABOUT THIS ARCHIVE</div><h2 class="section-title">關於本站</h2>
+    <div class="grid">
+     <article class="card"><h3>資料原則</h3><p>以遊戲內文本與官方公開資訊為基礎；未確認內容會標示為考察或推測。資料可能隨版本更新而調整。角色席位、組織定位及劇情狀態以可查證的公開資料為準。</p></article>
+     <article class="card"><h3>收藏與閱讀</h3><p>可在角色詳情中收藏角色，並標記已閱讀。紀錄僅儲存在目前瀏覽器的 localStorage。</p></article>
+     <article class="card"><h3>更新日期</h3><p id="updateDate">2026 年 12 月 23 日</p></article>
+    </div>
+    <footer class="footer"><strong>非官方同人資料整理網站</strong><br>《原神》及其角色、世界觀、名稱與相關素材之權利均屬 HoYoverse。本站為粉絲製作的非官方資訊整理頁面，與 HoYoverse 無隸屬、贊助或背書關係。若使用官方圖片、截圖或其他素材，請遵守原權利人之使用規範。<br><br>資料參考：<a href="https://genshin-impact.fandom.com/zh-tw/wiki/愚人眾十一執行官" target="_blank" rel="noopener" style="color:#9edcf2">愚人眾十一執行官（Fandom）</a>、<a href="https://baike.mihoyo.com/ys/obc/content/505630/detail?bbs_presentation_style=no_header&no_page_view=1&visit_device=pc" target="_blank" rel="noopener" style="color:#9edcf2">HoYoWiki／觀測樞：愚人眾</a>。<br><br>角色資料參考遊戲內文本、官方公開資料及社群整理頁面交叉彙整；部分劇情涉及重大劇透。本站非官方同人資料整理，資料可能隨版本更新而調整。</footer>
+   </section>
+  </main>
+ </div>
+</div>
+<div class="overlay" id="overlay"></div>
+<aside class="panel" id="panel" aria-live="polite"><button class="panel-close" id="closePanel">關閉 ✕</button><div id="panelContent"></div></aside>
+<script>
+const chars={
+ tsaritsa:{name:"冰之女皇",title:"The Tsaritsa",rank:"七神之一／至冬統治者",desc:"至冬的冰之神，也是愚人眾效忠的最高對象。她透過執行官推動一項與收集神之心相關的長期計畫；計畫全貌與她的本名、外貌仍未在主線中完整揭露。",background:"目前公開資料尚不足以完整還原女皇的出身與過去。已知她在坎瑞亞災變後與皮耶羅建立愚人眾，並成為組織效忠的核心。",personality:"其他神明與角色對她的評價並不一致；因此不宜只憑單一角色的說法，直接判定她的性格或真正目的。",role:"至冬的統治者、冰元素神明；愚人眾執行官直接向她效忠。",relation:"皮耶羅與執行官們以不同方式承接她的意志，但各人的行動動機與忠誠表現並不完全相同。",ability:"身為冰之神，與冰元素及神之心計畫相關；具體戰鬥能力尚待官方劇情揭露。",status:"仍在主線故事中等待正式登場與進一步揭露。"},
+ pierro:{name:"丑角・皮耶羅",title:"The Jester",rank:"愚人眾統括官／最初的執行官（非第一席）",desc:"愚人眾的創立者之一與統括官，來自坎瑞亞，曾任宮廷法師。坎瑞亞災變後，他投身冰之女皇麾下，並與女皇共同創立愚人眾。",background:"本名艾弗提爾維特，是坎瑞亞遺民及前宮廷法師。他曾因未能阻止坎瑞亞走向覆滅而留下深刻傷痛；災變後受到女皇理解，成為最初的執行官之一。",personality:"言行帶有強烈的使命感，對世界既有秩序抱持質疑。其過往經歷使他對坎瑞亞覆滅及天理相關議題有深刻執念。",role:"愚人眾統括官，負責組織整體方向與重要人事；曾親自招募博士、散兵與女士等成員。",relation:"與冰之女皇共同創立愚人眾；是多位執行官加入組織的重要引介者。",ability:"具體元素能力與戰鬥方式尚未完整公開。",status:"仍為愚人眾核心領導者。"},
+ capitano:{name:"隊長・卡皮塔諾",title:"The Captain",rank:"第一席",desc:"愚人眾第一席，以強大的實力與堅守榮譽的作風聞名。其身分與坎瑞亞歷史有所關聯，並在納塔篇參與對抗深淵的重大事件。",background:"官方資料指出他曾是坎瑞亞的天柱騎士。本名瑟雷恩；在納塔的故事中，他由起初反對瑪薇卡的計畫，逐步轉而支持對抗深淵的行動。",personality:"重視榮譽、承諾與自身信念，即使立場有所改變，也會依照認定的責任採取行動。",role:"執行官第一席，曾在納塔對抗深淵的事件中扮演重要角色。",relation:"效忠冰之女皇；與火神瑪薇卡在納塔事件中由理念分歧走向共同作戰。",ability:"以強大實力著稱，具體力量來源與完整戰鬥細節仍應以遊戲文本為準。",status:"納塔篇後已逝；女皇保留其執行官席位。"},
+ dottore:{name:"博士・多托雷",title:"The Doctor",rank:"第二席",desc:"愚人眾第二席，醉心於研究與實驗的學者。其研究涉及人體、技術與不同時期的自身切片，是須彌篇重要事件的核心人物之一。",background:"本名贊迪克，出身須彌商人家庭，曾因研究行為遭教令院排斥。加入愚人眾後持續進行研究，並以切片方式製作不同年齡階段的自己。",personality:"理性、好奇心強，卻常以冷酷且不受一般倫理約束的方式追求研究成果；對他人感受缺乏尊重。",role:"執行官第二席，主要以研究、實驗與技術開發見長，曾與散兵、哥倫比婭及潘塔羅涅等人有合作或交集。",relation:"受愚人眾體系指揮，但也會基於個人研究目的與其他執行官合作。",ability:"以知識、技術與切片研究作為主要手段；不宜將其研究成果直接等同於元素能力。",status:"後續劇情揭露其本體及切片的命運已有重大變化；不同切片的狀態需依劇情分別理解。"},
+ columbina:{name:"少女・哥倫比婭",title:"Damselette",rank:"第三席（曾任）",desc:"曾任愚人眾第三席，氣質神祕，與月亮及挪德卡萊的古老信仰有密切關聯。她加入愚人眾前，曾被部分人視作神明。",background:"出生於挪德卡萊，與月亮及當地的新月信仰有深刻連結。加入愚人眾前曾受到當地居民崇拜，後以「哥倫比婭」之名成為第三席。",personality:"外在表現安靜而難以捉摸；其對人類祈願、信仰與自身歸屬的理解，構成角色故事的重要部分。",role:"曾任執行官第三席；後續故事中其身分與力量出現重大轉變。",relation:"曾是冰之女皇麾下的執行官，後來離開愚人眾，與博士及木偶等人有過研究或事件上的交集。",ability:"與月亮及相關力量有關；後續劇情揭露其成為新的三月女神，並展現特殊力量。",status:"已離開愚人眾；後續劇情中成為新的三月女神。"},
+ arlecchino:{name:"僕人・阿蕾奇諾",title:"The Knave",rank:"第四席",desc:"本名佩露薇利，愚人眾第四席，也是壁爐之家的現任家主。她以「父親」的身分管理孤兒與特務培訓體系，行事冷靜且有自己的原則。",background:"具有坎瑞亞赤月相關的身世。她在壁爐之家長大，與前任家主庫嘉維娜理念衝突，後成為新的「僕人」，接掌壁爐之家。",personality:"冷靜、果斷，善於衡量局勢；對壁爐之家成員有保護與管理責任，但不代表她的手段總是溫和。",role:"執行官第四席、壁爐之家家主。壁爐之家負責收養孤兒、培養情報人員與特務，並在各地設有活動據點。",relation:"受女皇授意成為新任僕人，與丑角及壁爐之家成員有直接關係；與旅行者曾因各自目標而合作。",ability:"擁有火元素相關力量，並展現與自身血脈及命運相關的特殊戰鬥能力。",status:"仍為愚人眾第四席及壁爐之家家主。"},
+ pulcinella:{name:"公雞・普契涅拉",title:"The Rooster",rank:"第五席",desc:"愚人眾第五席，也是至冬的重要政治人物。其職務與城市治理、行政及至冬公共事務有關。",background:"本名米爾科・拉杜維德維奇・維列謝克。公開資料將他描述為至冬的市政領導人物，並在公子的角色故事及官方宣傳中登場。",personality:"擅長政治與行政運作，能在組織利益與一般民眾生活之間進行權衡；其完整個性仍待更多劇情補充。",role:"執行官第五席，參與至冬的行政與城市治理，也與公子的家庭故事有所關聯。",relation:"位於女皇領導的至冬權力體系內，並與公子及其家人有交集。",ability:"個人戰鬥能力與元素力量尚未完整公開。",status:"仍為第五席；更多背景等待至冬篇補充。"},
+ scaramouche:{name:"散兵・斯卡拉姆齊",title:"The Balladeer",rank:"原第六席／席位目前空缺",desc:"曾任愚人眾第六席，是雷電影製作的人偶，歷經稻妻、須彌等事件後脫離愚人眾，並以「流浪者」的身分重新生活。",background:"最初是雷電影製作的人偶，後以傾奇者、國崩等身分經歷不同人生，最終加入愚人眾並成為第六席。須彌事件中，他試圖改寫世界樹中的自身記錄，導致眾人對其過去的記憶產生變化。",personality:"自尊心強、言辭尖銳，對背叛與被拋棄有強烈情緒；在經歷須彌事件後，開始重新面對自己的過去與選擇。",role:"曾任執行官第六席，後脫離組織；目前以流浪者身分活動。",relation:"曾效忠冰之女皇並接受博士研究，與雷電影、八重神子及旅行者等人有重要關聯。",ability:"曾以雷元素力量戰鬥；在須彌事件後，其力量與身份發生變化。",status:"已脫離愚人眾；第六席目前空缺。"},
+ sandrone:{name:"木偶・桑多涅",title:"The Marionette",rank:"第七席",desc:"愚人眾第七席，與機械、機關及自動裝置研究密切相關。她常與大型機械造物一同出現，個人背景曾長期保持神祕。",background:"後續劇情補充其本名為小瑪麗安・吉約丹，與楓丹的機械研究者阿蘭・吉約丹及其創造物有關。她曾在挪德卡萊參與愚人眾的要塞與相關行動。",personality:"重視機械與研究，對外表現較為疏離；其真正目的、情感與行事原則仍有部分未明。",role:"執行官第七席，負責或參與機械技術相關事務。",relation:"與博士有研究及立場上的衝突，也與阿蘭及其遺產有重要關係。",ability:"擅長機械與技術；個人元素能力尚未完整公開。",status:"後續劇情中曾遭受嚴重損傷，具體恢復與後續狀態以最新遊戲文本為準。"},
+ signora:{name:"女士・羅莎琳",title:"The Fair Lady",rank:"原第八席／已故",desc:"本名羅莎琳・克魯茲希卡・洛厄法特，曾任愚人眾第八席，並以外交使節身分在各國活動。她的過去與蒙德及烈火相關。",background:"曾在蒙德求學並與戀人魯斯坦相愛。戀人於災變中逝去後，她以火焰力量化身「炎之魔女」；後來丑角以女皇的力量協助她控制火焰，並邀請她加入愚人眾。",personality:"外在高傲、言語尖銳，對過去的傷痛與自身使命有強烈執念；她的行動也受到失去戀人的經歷影響。",role:"曾任執行官第八席，負責外交及神之心相關行動。",relation:"曾效忠冰之女皇，並受丑角招募；與公子等執行官共同參與組織任務。",ability:"與火焰及冰元素力量相關，曾以「炎之魔女」之力行動。",status:"已在稻妻主線的御前決鬥後身亡；其葬禮由至冬方面舉行。"},
+ pantalone:{name:"富人・潘塔羅涅",title:"Regrator",rank:"第九席",desc:"愚人眾第九席，北國銀行的重要負責人，掌握組織龐大的資金流向與金融資源。",background:"本名費奧潘・謝爾蓋耶維奇・維克塞。其出身與早年經歷並不順遂，後來透過金融與資源運作取得地位，並成為愚人眾重要的財務人物。",personality:"精於計算、重視利益與資源配置，對金錢及經濟權力有自己的理念；不以神之眼或傳統神明賜福作為衡量價值的唯一標準。",role:"執行官第九席，掌管北國銀行及愚人眾相關財務資源。",relation:"與博士曾有合作，也曾安排資源支援組織計畫；與女皇的關係主要體現在資金與政策層面。",ability:"尚無明確公開的元素力量；主要影響力來自金融、資源與人脈。",status:"仍為第九席；個人計畫及後續劇情尚待揭露。"},
+ tenth:{name:"第十席・身分未明",title:"The Tenth Seat",rank:"第十席／身分尚未公開",desc:"目前可查證的公開資料尚未明確揭露第十席的正式身分、代號與完整背景。",background:"官方尚未提供足以確認其身分的完整資料。",personality:"未知。",role:"席位存在，但具體職責與人選仍未公開。",relation:"若其為正式執行官，組織上隸屬冰之女皇；個人關係未知。",ability:"未知。",status:"身分與席位現況尚待官方明確說明。"},
+ tartaglia:{name:"公子・達達利亞",title:"Childe",rank:"第十一席／末席",desc:"本名阿賈克斯，是愚人眾最年輕的執行官之一，熱衷戰鬥、重視家人，也經常在任務與個人冒險之間切換。",background:"童年時曾墜入深淵並遇見師父絲柯克，從此走上追求戰鬥與武藝的道路。加入愚人眾後成為第十一席，曾在璃月與楓丹事件中扮演重要角色。",personality:"直率、好勝、喜歡挑戰強敵，但對家人十分重視；他並非只以組織任務定義自己，也有鮮明的個人生活。",role:"執行官第十一席，常執行戰鬥及外勤任務，也曾參與北國銀行在楓丹的工作。",relation:"效忠冰之女皇，但與其他執行官的互動不一定融洽；與旅行者既有對立也有合作。",ability:"持有水元素神之眼，並能運用邪眼及魔王武裝等力量。",status:"仍為第十一席；楓丹事件後曾受傷並返回至冬休養。"}
+};
+const characterImages={"dottore": "https://community-hs.233leyuan.com/community/post/77e8faa630bc475aba5bdc98f7c53d04_985358874.webp", "pierro": "https://upload-os-bbs.hoyolab.com/upload/2026/08/14/467233331/2b46ff729e5c2bbc7bced3bd5b17791f_574683822400879131.webp", "capitano": "https://i.ytimg.com/vi/5Y8X8jcNuzs/maxresdefault.jpg", "columbina": "https://static.wikia.nocookie.net/genshin-impact/images/5/5e/2026_%E5%93%A5%E5%80%AB%E6%AF%94%E5%A9%AD_%E6%83%85%E4%BA%BA%E7%AF%80%E5%9C%96.jpg/revision/latest/scale-to-width-down/550?cb=20260214160411&path-prefix=zh-tw", "arlecchino": "https://act-upload.hoyoverse.com/event-ugc-hoyowiki/2025/08/24/142453215/dff6657b9a26404e012092723103a759_3322039360766895879.png?x-oss-process=image%2Fformat%2Cwebp", "pulcinella": "https://upload-os-bbs.hoyolab.com/upload/2023/03/09/248396202/0e058e9cd531876eb0875e11d91160c5_7749792117954340800.png", "scaramouche": "https://patchwiki.biligame.com/images/ys/thumb/b/bf/beip6z09ybn0i49bf26m8lw810nykz4.png/500px-%E7%94%9F%E8%B4%BA%C2%B7%E6%B5%81%E6%B5%AA%E8%80%85%C2%B72023.png", "sandrone": "https://storage.moegirl.org.cn/moegirl/commons/f/f8/%E6%A1%91%E5%A4%9A%E6%B6%85%E7%AB%8B%E7%BB%98.png!/fw/800/watermark/url/L21vZWdpcmwvd2F0ZXJtYXJrLnBuZw==/align/southeast/margin/10x10/opacity/50?v=20260525073056", "signora": "https://truth.bahamut.com.tw/s01/202011/f5d90c0bab2e1c3304777e673627136d.JPG", "pantalone": "https://upload-os-bbs.hoyolab.com/upload/2023/03/17/248396202/369221f5aa56cc205e17412fd4261fbd_2964241600551170672.png", "tartaglia": "https://static.wikia.nocookie.net/genshin-impact/images/c/c8/2023%E9%81%94%E9%81%94%E5%88%A9%E4%BA%9E%EF%BC%8C%E7%94%9F%E6%97%A5%E5%BF%AB%E6%A8%82%EF%BC%81.png/revision/latest/scale-to-width-down/340?cb=20240720151815&path-prefix=zh-tw"};
+const panel=document.getElementById("panel"),overlay=document.getElementById("overlay"),panelContent=document.getElementById("panelContent");
+function openChar(id){const c=chars[id]||{name:id,title:"執行官資料",rank:"資料待補",desc:"目前沒有足夠的官方資訊可建立完整檔案。",relation:"與女皇的關係尚待官方劇情補充。",ability:"未確認。"};const fav=JSON.parse(localStorage.getItem("iceFavs")||"[]").includes(id);const read=JSON.parse(localStorage.getItem("iceRead")||"[]").includes(id);
+ panelContent.innerHTML=`<div class="panel-art">${characterImages[id]?`<img src="${characterImages[id]}" alt="${safe(c.name)}" referrerpolicy="no-referrer" onerror="this.remove()">`:"❄"}</div><div class="section-kicker" style="margin-top:24px">${safe(c.title)}</div><h2>${safe(c.name)}</h2><span class="tag">${safe(c.rank)}</span><h3>人物概要</h3><p>${safe(c.desc)}</p><h3>出身與背景</h3><p>${safe(c.background||"目前尚無足夠公開資料。")}</p><h3>個性與理念</h3><p>${safe(c.personality||"目前尚無足夠公開資料。")}</p><h3>組織職責</h3><p>${safe(c.role||"目前尚無足夠公開資料。")}</p><h3>能力／元素</h3><p>${safe(c.ability)}</p><h3>人物關係</h3><p>${safe(c.relation)}</p><h3>目前狀態</h3><p>${safe(c.status||"資料待補。")}</p><div class="panel-actions"><button class="toolbtn" id="favBtn">${fav?"★ 已收藏":"☆ 收藏角色"}</button><button class="toolbtn" id="readBtn">${read?"✓ 已讀":"標記已讀"}</button></div><p style="font-size:.72rem;color:#7895a7">本檔案僅整理目前可確認的遊戲資訊；未公開內容不作臆測。</p>`;
+ panel.classList.add("open");overlay.classList.add("show");
+ document.getElementById("favBtn").onclick=()=>{let a=JSON.parse(localStorage.getItem("iceFavs")||"[]");a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem("iceFavs",JSON.stringify(a));openChar(id)};
+ document.getElementById("readBtn").onclick=()=>{let a=JSON.parse(localStorage.getItem("iceRead")||"[]");if(!a.includes(id))a.push(id);localStorage.setItem("iceRead",JSON.stringify(a));openChar(id)};
+}
+function safe(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function closePanel(){panel.classList.remove("open");overlay.classList.remove("show")}
+document.getElementById("closePanel").onclick=closePanel;overlay.onclick=closePanel;
+document.querySelectorAll(".char-card").forEach(b=>{
+ const id=b.dataset.char, art=b.querySelector(".char-art");
+ if(characterImages[id]){const img=document.createElement("img");img.src=characterImages[id];img.alt=art.nextElementSibling.querySelector("h3").textContent;img.loading="lazy";img.referrerPolicy="no-referrer";img.onerror=()=>{img.remove()};art.textContent="";art.appendChild(img);const fallback=document.createElement("span");fallback.className="art-fallback";fallback.textContent="❄";fallback.style.display="none";art.appendChild(fallback);img.onerror=()=>{img.remove();fallback.style.display="block"};}
+ b.addEventListener("click",()=>openChar(id));
+ });
+document.querySelectorAll("[data-node]").forEach(n=>n.addEventListener("click",()=>openChar(n.dataset.node)));
+document.querySelectorAll("[data-event]").forEach(b=>b.addEventListener("click",()=>{const d=b.parentElement.querySelector(".event-detail");d.hidden=!d.hidden;b.textContent=b.textContent.replace(/[＋－]$/,d.hidden?"＋":"－")}));
+document.getElementById("enterBtn").onclick=()=>{document.getElementById("hero").style.display="none";document.getElementById("app").style.display="block";window.scrollTo(0,0)};
+document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");document.getElementById("sidebar").classList.remove("open")}));
+document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let count=0;document.querySelectorAll(".char-card").forEach(card=>{const id=card.dataset.char,c=chars[id];const hay=(card.innerText+" "+(c?Object.values(c).join(" "):"")).toLowerCase();const show=hay.includes(q);card.style.display=show?"":"none";if(show)count++});document.getElementById("noResults").style.display=count?"none":"block"});
+// Original ambient sound synthesized locally with Web Audio; no copyrighted game soundtrack is used.
+let audioCtx=null,oscillators=[],musicOn=false;
+function startMusic(){audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);[110,164.81,220].forEach((f,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=f;g.gain.value=[.45,.2,.12][i];o.connect(g);g.connect(master);o.start();oscillators.push(o)});musicOn=true;document.getElementById("musicBtn").textContent="♫ 音樂：開"}
+function stopMusic(){oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];if(audioCtx){audioCtx.close();audioCtx=null}musicOn=false;document.getElementById("musicBtn").textContent="♫ 音樂：關"}
+document.getElementById("musicBtn").onclick=()=>musicOn?stopMusic():startMusic();
+// Snowfall
+const snow=document.getElementById("snow");for(let i=0;i<48;i++){const f=document.createElement("span");f.className="flake";f.textContent=i%5===0?"✧":"•";f.style.left=Math.random()*100+"%";f.style.fontSize=(7+Math.random()*12)+"px";f.style.animationDuration=(9+Math.random()*16)+"s";f.style.animationDelay=(-Math.random()*20)+"s";snow.appendChild(f)}
+window.addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("hide"),650));
+</script>
+</body>
+</html>
